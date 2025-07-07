@@ -39,6 +39,10 @@ Your project should be ready for development now. Make sure to have the main mod
 
 You can now create your own cards/artifacts/components/etc, and the mod helper will automatically register them and add them to the in-game pool. For more detail on how to create modded content, visit the other pages on this wiki, or ask in the StarVaders discord’s #modding channel if the wiki doesn’t have the answers you need. Some recommended places to start are the “Creating a Card” and “Task Engine Basics” guides to get a basic idea of how the codebase works.
 
+## Some Quality of Life Things
+
+StarVaders makes extensive use of various collection types like List and HashSet for lots of things. Due to the way MelonLoader handles Il2Cpp code, any collection types that are used by StarVaders functions and classes do not use the standard type from the `System.Collections.Generic` namespace. Instead, they use a functionally identical but still separate type from the `Il2CppSystem.Collections.Generic` namespace. If you want to be able to use the standard list/collection types in your code while passing any list information to the StarVaders code, it's recommended to create an alias for `Il2CppSystem.Collections.Generic` so that you don't have to type the full namespace whenever you have to specify the Il2Cpp type. You can do this by placing `using Il2CppCollections = Il2CppSystem.Collections.Generic;` at the top of any file that needs to interact with StarVaders code (you may replace `Il2CppCollections` with any name you want). Any guides you see on this wiki, as well as the source code for the mod helper, will be using this alias to save space, so keep this in mind even if you choose not to use the alias.
+
 # Playing your Mod
 
 Once you’re ready to test/play your mod, simply build your project, then copy the .dll file generated to the game’s mods folder.
