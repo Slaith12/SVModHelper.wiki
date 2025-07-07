@@ -31,7 +31,7 @@ If you manually set up the project, make sure you also have at least the followi
 
 # Start Developing!
 
-Your project should be ready for development now. Make sure to have the main mod class inherit from `SVMod`, as shown below, so that the mod helper can recognize and automatically register your mod’s content. If you get an error when making your class inherit from `SVMod`, it likely means you didn’t properly add the mod helper as a reference.
+Your project should be ready for development now. Make sure to have the main mod class inherit from `SVMod` (also add `using SVModHelper;` to the top of the file so that it can use the mod helper namespace) so that the mod helper can recognize and automatically register your mod’s content. If you get an error when making your class inherit from `SVMod`, it likely means you either aren't using the namespace or you didn’t properly add the mod helper as a reference.
 
 > ![Class inheriting from SVMod (`internal class Core : SVMod`](https://github.com/user-attachments/assets/df98e100-6dca-4a03-a731-bb984dba00f4)
 > 
