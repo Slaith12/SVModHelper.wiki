@@ -96,13 +96,13 @@ These properties provide extra data or functionality to the card that can be use
 * `PlayCondition`: The condition that must be satisfied for the card to be playable.
   * If overwritten, make sure to include the original default condition as part of the new condition
   * See the “Conditions” section of the “Task Engine Basics” guide for more details
-* RepeatAmount: The base number of repeats the card has
-* IsPurged: If true, the card purges itself after being played
+* `RepeatAmount`: The base number of repeats the card has
+* `IsPurged`: If true, the card purges itself after being played
   * Do NOT use the PurgeCardTask in the STGs to self-purge a card. Instead, use this property so that the card has the correct visuals and so that the purge only happens after any repeats
-* IsFree: If true, the card is free by default
+* `IsFree`: If true, the card is free by default
   * Typically, PlayCardModifiers are used to make cards free conditionally. There are no vanilla cards that have this property set to true.
     * See the “PlayCardModifiers” section of the “Task Engine Basics” guide for more details
-* Destination: The pile the card goes to after being played. Defaults to the discard pile.
+* `Destination`: The pile the card goes to after being played. Defaults to the discard pile.
   * If the card drops itself as a pickup as part of being played, override this to “Pile.Pickup”. You’ll also need to add a task that drops the card as a pickup to the STGs (either ThrowExistingPickupTask or AddPickupFromCardTask, depending on if it’s being thrown or just dropped)
 * `ContextPreviewType`: The type of preview shown when the card is highlighted in the shop/reward screens. Defaults to `None`.
   * Example 1: The “Detonator” card uses the `BombCards` preview type
@@ -119,6 +119,8 @@ These properties provide extra data or functionality to the card that can be use
     * As of v1.1.0, this would only affect the following vanilla cards: Lucky Shot, Recycle, and Theorycraft
     * It will also affect any other effect that uses `ContentGetter.GetUnlockedCards()` or `ContentGetter.GetRandomUnlockedCards()` as part of its task
 * `CardViewData`: The sprite shown when the card is displayed. Defaults to using an image named `[name of card class].png`, if it exists.
+  * If using Visual Studio, in order for an image to be included in the mod project, you must mark the file as an "Embedded Resource" in its properties.<br>
+![Example showing image as an Embedded Resource](https://github.com/user-attachments/assets/ab622854-4400-4279-b19d-fa750f01fad9)
   * If you want to have a different file shown, it’s recommended to use the `GetStandardCardViewData()` helper function
   * See the “Adding Custom Images” guide for more details
 * `IsPowerCellOnly`: If true, the card can only use energy from the battery for its cost.
