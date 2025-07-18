@@ -1,7 +1,9 @@
 Welcome to the StarVaders Mod Helper wiki!
 
-This wiki is currently under construction, and will gradually be filled with pages to help learn how to develop mods for this game.
+> **NOTE**: This wiki is currently under construction, and is missing many pages currently. The existing pages may reference other pages that do not exist yet.
+>
+> If you have any questions about any information not yet present in the wiki (or even any information that is _in_ the wiki if you're still confused about it), feel free to ask in the #modding channel on the StarVaders discord.
 
-If you're just looking to play with mods and aren't planning to develop mods, all you need is the Getting Started page to see how to install this and MelonLoader.
+If you're just looking to play with mods and aren't planning to develop mods, all you need is the [[Getting Started|Getting Started (Installation)]] page to see how to install this and MelonLoader.
 
-If you want to develop mods, make sure to check the Getting Started page and the Setting up a Project page to start out, then check out the other pages and/or the MelonLoader wiki based on what you want to develop.
+If you want to develop mods, make sure to check the [[Getting Started|Getting Started (Installation)]] page and the [[Setting up a Project]] page to start out, then check out the other pages and/or the MelonLoader wiki based on what you want to develop (it is recommended to look at the [[Creating a Card]] page, as it has a beginner-friendly guide for learning about C# and the StarVaders codebase).
