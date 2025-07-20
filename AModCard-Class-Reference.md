@@ -2,35 +2,9 @@ To make a custom card, you'll need to create a new class that inherits from AMod
 
 The AModCard class contains all of the data used to make a new card, as well as some helper functions to make certain aspects of card creation easier. In order to define data for a modded card, you'll need to override various properties or functions of the class.
 
-# Example Cards
+This page lists all of the properties and functions you can overwrite in the AModCard class. It does not contain any full examples for how to make a card. If you want a structured guide on how to make cards, check the [[Beginner's Guide|Your First Card - Beginner's Guide]] (which covers the [Rapid Fire!](https://github.com/Slaith12/SVModHelper/blob/main/DemoMod/RapidFire.cs) card from the demo mod) or the [[Intermediate Guide|]] (which **has not yet been written, but will** cover the Follow Through card from the demo mod). The beginner's guide is targeted towards people who don't have much experience with C#, and it explains how to use C# and Visual Studio at the same time as showing how to make a card. Meanwhile, the intermediate guide assumes you're already familiar with C# and your IDE, and it focuses more on how to make a card and what tools you can use while making it.
 
-**This section is currently a work in progress.** For now, please consult the class reference for any information on modded cards. If you'd like, you may use the card ideas listed below as practice. The examples are ordered by difficulty/complexity.
-
-## Example 1 (Rapid Fire!)
-
-Fire a bullet upwards.
-
-This card has +5 Repeat.
-
-## Example 2 (Follow Through)
-
-Flow.
-
-Move 1 to 2 tiles.
-
-Returns to your hand from the discard pile when an invader is destroyed.
-
-## Example 3 (Petrification)
-
-Strike an adjacent entity.
-
-When this destroys an entity, transform it into a Boulder and strike all adjacent tiles. The Boulder is Immune until the start of your next turn.
-
-# AModCard Class Reference
-
-Below is a list of all properties and functions you can overwrite in the AModCard class.
-
-### Required Properties
+# Required Properties
 
 You'll be required to overwrite the following properties when making a card.
 
@@ -54,7 +28,7 @@ You'll be required to overwrite the following properties when making a card.
 >
 > Example trait set. This uses the [C# Collection Initializer](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers#collection-initializers) to simplify the code. Keep in mind that in this screenshot, `Il2CppCollections` is an alias for `Il2CppSystem.Collections.Generic` as described in the Quality of Life section of the "Setting up a Project" guide.
 
-### Recommended Properties
+# Recommended Properties
 
 You'll not be required to overwrite these properties, however it is highly recommended you overwrite most if not all of them as they provide important data and functionality for the card.
 
@@ -68,7 +42,7 @@ You'll not be required to overwrite these properties, however it is highly recom
   * The `PreSelectionTaskList` is executed before the `PostSelectionTaskList`, but BOTH task lists are only executed after ALL selections have been made
   * See the “Tasks” and “STGs” sections of the “Task Engine Basics” guide for more details
 
-### Optional Properties
+# Optional Properties
 
 These properties provide extra data or functionality to the card that can be useful. Not every card will use these properties, but is still good to be aware of them in case your card would use these properties. These are listed roughly in order of importance.
 
