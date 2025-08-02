@@ -141,7 +141,11 @@ We can re-build the mod and check our changes. If you look in-game and click the
 
 Finally, let’s get some proper card art rather than using the game’s default placeholder. We can import any image into the game to use as the sprite for any content. For this card, let’s use [this image from the demo mod repository](https://github.com/Slaith12/SVModHelper/blob/main/DemoMod/RapidFire.png) (made by photoshopping the Quick Fire card art).
 
-Copy the image into your project folder and make sure that it has the same name as the class. By default, any modded content will search for a .png with the same name, and if it finds one, it'll use it as its sprite. We also need to make sure the image is included within the build so that the code can find it later. To do this, we go to the file’s properties and set its “Build Action” to “Embedded Resource”. If you want to learn more about how this works or want more control over how the content finds the image, check the "Adding Custom Images" guide for more information.
+Copy the image into your project folder and make sure that it has the same name as the class. By default, any modded content will search for a .png with the same name, and if it finds one, it'll use it as its sprite. We also need to make sure the image is included within the build so that the code can find it later. To do this, we go to the file’s properties and set its “Build Action” to “Embedded Resource”.
+
+> <img width="278" height="168" alt="image" src="https://github.com/user-attachments/assets/2119a896-8248-47f6-82b4-71301b438246" />
+> 
+> If you want to learn more about how this works or want more control over how the content finds the image, check the "Adding Custom Images" guide for more information.
 
 Now, if we re-build the mod and open the game, our card should have the new card art!
 
