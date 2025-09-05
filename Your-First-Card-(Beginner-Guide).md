@@ -4,7 +4,7 @@ This guide will be going over how to make a basic modded card. It's recommended 
 
 `   This card has +5 Repeat.  `
 
-This guide will assume you’re using Visual Studio (not Visual Studio Code) with the project template shown in the “Setting up a Project” guide. If you’re using a different IDE, the UI may be different, but most of the steps should remain the same. If you want to see the full code for this card, you can find it in the DemoMod folder on the main repository [here](https://github.com/Slaith12/SVModHelper/blob/main/DemoMod/RapidFire.cs).
+This guide will assume you’re using Visual Studio (not Visual Studio Code) with the project template shown in the [[Setting up a Project]] guide. If you’re using a different IDE, the UI may be different, but most of the steps should remain the same. If you want to see the full code for this card, you can find it in the `DemoMod` folder on the main repository [here](https://github.com/Slaith12/SVModHelper/blob/main/DemoMod/RapidFire.cs).
 
 # Creating a New Card Class
 
@@ -12,28 +12,33 @@ To make a new card, you’ll first need to create a new class. The class will es
 
 > <img width="684" height="774" alt="Screenshot showing the Add menu" src="https://github.com/user-attachments/assets/1a9ba573-652c-4df8-85a9-f7766bb7e1bd" />
 
-You should see a new file showing your new class, as well as some `using` statements at the top. These `using` statements automatically include namespaces for us to easily use while coding, which gives us access to helpful functions and classes that we may need. In addition to the default namespaces provided, we’ll also want to add `using` statements for `SVModHelper`, `SVModHelper.ModContent`, and `Il2CppStarvaders`. It’s also recommended to add an alias for `Il2CppSystem.Collections.Generic`, as mentioned in the “Setting up a Project” guide.
+You should see a new file showing your new class, as well as some `using` statements at the top. These `using` statements automatically include namespaces for us to use, which gives us access to helpful functions and classes within this file. In addition to the default namespaces provided, we’ll also want to add `using` statements for `SVModHelper`, `SVModHelper.ModContent`, and `Il2CppStarvaders`. It’s also recommended to add an alias for `Il2CppSystem.Collections.Generic`, as mentioned in the [[Setting up a Project]] guide.
 
-> If the project isn’t set up properly, you may be getting errors on some of these `using` statements. Below are some problems you may run into
+> If the project isn’t set up properly, you may be getting errors on some of these `using` statements. Below are some problems you may run into:
 >
-> - “I’m getting an error on `using Il2CppStarVaders;`
-> That means your project isn’t linked to the `Il2CppScriptAssembly.dll` file, which includes all the game code. First, make sure that file actually exists by opening your file explorer and going to `[game directory]/MelonLoader/`, and check if there’s a folder called `Il2CppAssemblies`. If there isn't, run the game at least once, waiting for the Pengonauts logo to appear on screen. This should generate the assemblies folder and all the needed files. Then, restart Visual Studio. If the folder exists and you’re still having errors, follow the instructions in the “Setting up a Project” guide to link the assemblies to the project.
+> - “I’m getting an error on `using Il2CppStarVaders;`<br>
+> This means your project isn’t linked to the `Il2CppScriptAssembly.dll` file, which includes all the game code. First, make sure that file actually exists by opening your file explorer and going to `[game directory]/MelonLoader/`, and check if there’s a folder called `Il2CppAssemblies`. If there isn't, run the game at least once, waiting for the Pengonauts logo to appear on screen. This should generate the assemblies folder and all the needed files. Then, restart Visual Studio. If the folder exists and you’re still having errors, follow the instructions in the [[Setting up a Project]] guide to link the assemblies to the project.
 >
-> - “I’m getting an error on `using SVModHelper;`
-> This means your project isn’t linked to the `SVModHelper.dll` file. Make sure you have it in your mods folder, then follow the instructions in the “Setting up a Project” guide to link it to the project.
+> - “I’m getting an error on `using SVModHelper;`<br>
+> This means your project isn’t linked to the `SVModHelper.dll` file. Make sure you have it in your mods folder, then follow the instructions in the [[Setting up a Project]] guide to link it to the project.
 
-On top of adding the namespaces, we also want to have the class inherit from `AModCard` so that it can be used by the mod helper to create a new card. We do this by adding `: AModCard` on the class definition line. After all this is done, the file should look something like this:
+On top of adding the namespaces, we also want to have the class inherit from `AModCard`. so that it can be used by the mod helper to create a new card. We do this by adding `: AModCard` on the class definition line. After all this is done, the file should look something like this:
 
 > <img width="517" height="238" alt="Using statements and AModCard" src="https://github.com/user-attachments/assets/4a03cda1-fa94-4dff-a660-7a2270e83457" />
 
-You may notice the program is showing an error after adding `AModCard`. This is because when making a card class, the mod helper will require you to define certain properties for it, as shown when hovering over the error.
+You may notice the program is showing an error after adding `AModCard`. This is because when making a card class, you'll be required to define certain properties for it, as shown when hovering over the error.
+
+> <img width="690" height="216" alt="Hovering over error" src="https://github.com/user-attachments/assets/a40a7542-87bc-44a2-af84-13a11d01fde4" />
+>
+> Compiler error showing required properties.
 
 You can automatically add these required properties by using Quick Actions (clicking the light bulb) and selecting “Implement abstract class”.
 
-> <img width="690" height="216" alt="Hovering over error" src="https://github.com/user-attachments/assets/a40a7542-87bc-44a2-af84-13a11d01fde4" />
 > <img width="793" height="205" alt="Used quick actions" src="https://github.com/user-attachments/assets/f2d8bc76-1f03-4ffc-b67e-cb52fe309454" />
+>
+> Auto-generated properties after using quick actions.
 
-C# automatically provides a default implementation for these properties, however that default will just throw an error if we leave it like that. So, we need to set all these properties ourselves to appropriate values.
+C# automatically provides a default implementation for these properties. However, that default will just throw a runtime error if we leave it like that. So, we need to set all these properties ourselves to appropriate values.
 
 # Setting Required Properties
 
@@ -47,25 +52,27 @@ C# automatically provides a default implementation for these properties, however
 > - \<color>: Changes the text’s color. Most keywords use this. You need to indicate the color to use, with the default yellow color being #FFBF00.
 > - \<sprite>: Adds an image in the middle of the text. All vanilla sprites use <sprite=\”TextIcons\” name = \”...\”>, with the name being the standard keyword used for the icon (i.e. Flow, Bomb, Shield)
 > - \<nobr>: Makes it so that all text within the tag will be on the same line if possible. This is used for icon+keyword pairs so that they stay together.
+> - \\" and \\n: These are escape sequences, representing double-quotes and a new line, respectively. These are used since you can't normally put quotation marks or new lines within strings (quotes would simply end the string normally, while new lines would be interpreted as regular spaces), so you must use special symbols to be able to include those in a string.
+>   - Escape sequences are not a part of unity's rich text system, but is instead a standard feature for C# strings. You may learn more about them from [Microsoft's C# documentation](https://learn.microsoft.com/en-us/cpp/c-language/escape-sequences?view=msvc-170).
 
-`Traits`, `Class`, and `Rarity` are all basic properties that are required to be defined for every card. `Traits` determines the basic categories listed for the card (i.e. Attack/Move/Tactic/Junk), `Class` determines what mech class gets access to the card, and `Rarity` determines the rarity. `Class` and `Rarity` both use enum values (standard numbers with labels to denote what the number means), while `Traits` uses a collection (specifically a HashSet) to allow multiple values to be defined for it. Below shows appropriate values for the card, as well the recommended way to write them.
+`Traits`, `Class`, and `Rarity` are all basic properties that are required to be defined for every card. `Traits` determines the basic categories listed for the card (i.e. Attack/Move/Tactic/Junk), `Class` determines what mech class gets access to the card, and `Rarity` determines the rarity. `Class` and `Rarity` both use enum values (standard numbers with labels to denote what the number means), while `Traits` uses a collection (specifically a `HashSet`) to allow multiple values to be defined for it. Below shows appropriate values for the card, as well the recommended way to write them.
 
 > <img width="909" height="84" alt="image" src="https://github.com/user-attachments/assets/0a06adbf-80f7-474a-9d41-3d9375344014" />
 >
-> Notice that while the Traits property uses the Il2Cpp HashSet type, we use the standard C# HashSet type, then use the .ToILCPP() helper function provided by the mod helper to convert it into the Il2Cpp type. If you see an error here, it’s likely because you have both `using System.Collections.Generic;` and `using Il2CppSystem.Collections.Generic;` in this file, which causes a name conflict with HashSet as the compiler can’t determine which namespace to use for it.
+> Notice that while the Traits property uses the Il2Cpp HashSet type, we use the standard C# HashSet type, then use the .ToILCPP() helper function provided by the mod helper to convert it into the Il2Cpp type. If you see an error here, it’s likely because you have both `using System.Collections.Generic;` and `using Il2CppSystem.Collections.Generic;` in this file, which causes a name conflict with `HashSet`, as the compiler can’t determine which namespace to use for it.
 
-This is the minimum that’s needed to make a new card that shows up in-game. If you build the program (CTRL+B or use the Build menu at the top) and run the mod, you’ll be able to see the new card in the Compendium, and, with enough searching, even find it in-game in the encounter rewards.
+This is the minimum that’s needed to make a new card that shows up in-game. If you build the program (press CTRL+B, or use the Build menu at the top) and run the mod, you’ll be able to see the new card in the compendium, and, with enough searching, even find it in-game in the encounter rewards.
 
 > <img width="314" height="215" alt="Screenshot 2025-07-15 102745" src="https://github.com/user-attachments/assets/633ac1a6-561a-43df-9e5a-898047fea0b1" />
 
-**NOTE**: As of now, using the “Skip Pilots and Unlocks” button in the settings does NOT cause modded cards/artifacts to show as discovered in the Compendium. You’ll either need to find the card in-game or edit your save in order to be able to look at the card properly.
+**NOTE**: As of now, using the “Skip Pilots and Unlocks” button in the settings does NOT cause modded cards/artifacts to show as discovered in the compendium. You’ll need to either find the card in-game or edit your save in order to be able to look at the card properly.
 
 # Setting Data & Functionality Properties
 
-Of course, at this point, the card is still missing a lot of stuff. The properties that the mod helper explicitly requires are not enough to have a full functioning card, we still have the following problems:
+Of course, at this point, the card is still missing a lot of stuff. The properties that are explicitly required are not enough to have a full functioning card. We still have the following problems:
 
-- The card costs 0 (this probably wouldn’t be balanced at 0 cost)
-- It is not considered a Fire! card by other effects like Fire Everything or Lock n' Load, even though it has "Fire!" in the name
+- The card costs 0 (this probably wouldn’t be balanced at 0 cost).
+- It is not considered a Fire! card by other effects like Fire Everything or Lock n' Load, even though it has "Fire!" in the name.
 - It can’t receive any components (where’s the fun in a high-repeat card if you can’t give it extra effects?)
 - Most importantly of all, it doesn’t actually do anything! It doesn’t fire a bullet upwards, and it does not have +5 repeat (the card says it should do these things!)
 
@@ -75,17 +82,21 @@ These are all things we need to define within our card class. The card class has
 >
 > List of properties we can override from AModCard. We only need a few of these for this card!
 
-Let’s start with the cost, as that’s the easiest thing to adjust. Select `ClassBaseCost` in the list, and press enter to have it autocomplete the line (you can also start by typing out the property, and Intellisense will automatically try to find the closest matching results to what you’re typing). Then, simply replace `base.ClassBaseCost` (this simply sets it to the default value) with a reasonable cost for the card (I’ll be setting it to 3). We can also follow a similar process for the repeats: just find the property, add it to the class, and replace the value with what we want it to be.
+Let’s start with the cost, as that’s the easiest thing to adjust. Select `ClassBaseCost` in the list, and press enter to have it autocomplete the line (you can also start by typing out the property, and Intellisense will automatically try to find the closest matching results to what you’re typing). Then, simply replace the default value with a reasonable cost for the card (I’ll be setting it to 3). We can also follow a similar process for the repeats: just find the property, add it to the class, and replace the value with what we want it to be.
 
 Next, let’s make the card actually do something when played. For this, we’re going to have to give it a task list that’s executed when the card is played.
 
-All cards, artifacts, and other effects use the task engine when doing anything that affects the board state during an encounter. When we want to do something in an encounter, we pass in tasks to the task engine for it to execute, which also allows other effects to possibly modify and/or respond to the tasks that are executed. We have 4 functions we can override to determine the tasks executed when our card is played: `GetPreSelectionTaskList`, `GetPostSelectionTaskList`, `GetSelections`, and `GetTaskSelectionGroups`. For this card, we only need `GetPreSelectionTaskList`.  Let’s start by adding the function to the class, creating a new task list (using the Il2Cpp list type), which we will return at the end of the function.
+All cards, artifacts, and other effects use the task engine when doing anything that affects the board state during an encounter. When we want to do something in an encounter, we pass in tasks to the task engine for it to execute, which also allows other effects to possibly modify and/or respond to the tasks that are executed. We have 4 functions we can override to determine the tasks executed when our card is played: `GetPreSelectionTaskList`, `GetPostSelectionTaskList`, `GetSelections`, and `GetTaskSelectionGroups`. For this card, we only need `GetPreSelectionTaskList`.
+
+> If you want to know the differences between the functions listed above and when each one would be used, check the [[AModCard Class Reference]]. The first 3 functions can be found under "Recommended Properties", while `GetTaskSelectionGroups` is under "Optional Properties".
+
+Let’s start by adding the function to the class, and creating a new task list (using the Il2Cpp list type). We'll be returning this list at the end of the function.
 
 > <img width="716" height="134" alt="image" src="https://github.com/user-attachments/assets/f1608f8c-d202-45be-9ff7-d494fa29f0ff" />
 > 
 > Basic skeleton for the task list function
 
-Since the repeats are handled by a separate property, all we need to include in the list is the task to fire a bullet, aptly named `FireBulletTask`. All tasks are classes, so we need to call the constructor to create a new instance, which we’ll add to the list.
+Since the repeats are handled by a separate property, all we need to include in the list is the task to fire a bullet, aptly named `FireBulletTask`. All tasks are classes, so we need to call the constructor to create a new instance. We'll then immediately add this new instance to the list.
 
 > <img width="361" height="93" alt="image" src="https://github.com/user-attachments/assets/12533d0f-ec06-4ca3-9f53-43c2fdbfa1ac" />
 
@@ -95,7 +106,11 @@ When you type out `FireBulletTask` and add the parentheses, you’ll see a list 
 > 
 > All parameters available for `FireBulletTask`. This task is quite customizable! Most tasks have fewer parameters than this.
 
-By default, it’s behavior is identical to how the normal Fire! card works (firing a bullet upwards from the mech which strikes the first entity it collides with), which is exactly what we want here, so we can leave it in its default state. However, due to a quirk with the Il2Cpp conversion process, we still need to pass a value to the `animationSourceCoord` parameter because it uses the `Nullable` type. The `Nullable` type is, as the name suggests, a type that you’re supposed to be able to set to null. As such, it’s used in many places of the game’s code for parameters that have a default value. However, if you pass null into any of these `Nullable` parameters (or, more accurately, let the parameter default to null), the program will throw an error. In this case, we need to pass a value in for that parameter. We still want it to use the default value, so we can just pass in `new()`, which will effectively give the same result as `null` but without throwing an error. (`new()` is a shorthand for the class’s constructor, which we can use to save on typing in this case)
+By default, it’s behavior is identical to how the normal Fire! card works (firing a bullet upwards, which strikes the first entity it collides with). This is exactly what we want here, so we can leave it in its default state.
+
+However, due to a quirk with the Il2Cpp conversion process, we still need to pass a value to the `animationSourceCoord` parameter. This is because it uses the `Nullable` type, which, as the name suggests, is a type that you’re supposed to be able to set to null. As such, it’s used in many places of the game’s code for parameters that have a default value. However, if you pass null into any of these `Nullable` parameters (or, more accurately, let the parameter default to null), the program will throw an error at runtime. In this case, we need to pass a value in for that parameter.
+
+We still want it to use the default value, so we can just pass in `new()` (this is a shorthand for the class’s constructor, which we can use to save on typing in this case). This will effectively give the same result as `null`, but it won't throw an error.
 
 <img width="717" height="133" alt="image" src="https://github.com/user-attachments/assets/8dd9c6a2-342b-4548-97f2-63a01665844b" />
 > 
@@ -103,15 +118,17 @@ By default, it’s behavior is identical to how the normal Fire! card works (fir
 
 With that done, we now have a functional card that fires a bullet when played, and has +5 repeats. You can try testing it out in-game to make sure it works. However, we still have some other things to take care of before the card is fully finished.
 
-First off is its interaction with cards like Fire Everything and Lock n’ Load. These cards are supposed to interact with cards with “Fire!” in their name, which our card falls under. However, in order for these cards to detect this, we need to add a trait to the card that marks it as a “Fire!” card. We do this with the `HiddenTraits` property, which contains all the traits of the card that are not shown on the trait display for the card.
+First off is its interaction with cards like Fire Everything and Lock n’ Load. These cards are supposed to interact with cards with “Fire!” in their name, and our card is one of them. However, in order for these cards to detect this, we need to add a trait to the card that marks it as a “Fire!” card. We do this with the `HiddenTraits` property, which contains all the traits of the card that are not shown on the trait display for the card.
 
-There are also some smaller things to handle, like adding info boxes for **Bullet** and **Repeat** on the more info screen, and marking the fact that this card can only be used if a mech is on the field (this is relevant if we want any Keepers to get access to this card, notably Garu. It’s also just good practice to mark this for any appropriate cards). With all the properties we’ve added so far, our class should look something like this right now.
+There are also some smaller things to handle, like adding info boxes for **Bullet** and **Repeat** on the more info screen. We should also the fact that this card can only be used if a mech is on the field. (This is relevant if we want any Keepers to get access to this card, notably Garu. It’s also just good practice to mark this for any appropriate cards.) With all the properties we’ve added so far, our class should look something like this right now.
 
 > <img width="1350" height="607" alt="Screenshot 2025-07-15 101730" src="https://github.com/user-attachments/assets/2ed48517-f1ff-471a-be39-91e614ba86fd" />
 
 # Component Properties
 
-The last thing we have to handle are the components. All components are given a set of traits based on what types of cards they should be applicable to or excluded from. Cards are then able to whitelist certain component traits, such that any components with those traits can be applied to the card. They’re also able to blacklist certain traits, as well as allow or block specific components so that they bypass the trait checking. See the component guide for more information on how component traits work.
+The last thing we have to handle are the components. Components are handled by using traits to determine what's allowed on the card and what's not. All components are given a set of traits based on what types of cards they should be applicable to or excluded from. Cards are then able to whitelist certain component traits, such that any components with those traits can be applied to the card. They’re also able to blacklist certain traits, as well as allow or block specific components so that they bypass the trait checking.
+
+> See the component guide for more information on how component traits work. [not yet available]
 
 For this card, the following properties are recommended:
 
@@ -145,10 +162,14 @@ Copy the image into your project folder and make sure that it has the same name 
 
 > <img width="278" height="168" alt="image" src="https://github.com/user-attachments/assets/2119a896-8248-47f6-82b4-71301b438246" />
 > 
-> If you want to learn more about how this works or want more control over how the content finds the image, check the "Adding Custom Images" guide for more information.
+> If you want to learn more about how this works or want more control over how the content finds the image, check the "Adding Custom Images" guide for more information. [not yet available]
 
 Now, if we re-build the mod and open the game, our card should have the new card art!
 
 > <img width="640" height="360" alt="image" src="https://github.com/user-attachments/assets/f575380b-f78d-463e-8720-ce389cf98460" />
 
-And with that, we’ve made a fully complete card for our mod! A lot of the principles that went into making this card can be used for many other types of content you may want to add. If you want to learn how to make a card that makes use of selections (allowing cards to get additional player input when being played) and trigger effects (allowing cards to do something outside of when they’re played), see the next card guide that covers the Follow Through card. Alternatively, if you want to review all the properties you can modify for cards and what they may be used for, you can check the [[AModCard Class Reference]].
+And with that, we’ve made a fully complete card for our mod! A lot of the principles that went into making this card can be used for many other types of content you may want to add.
+
+If you want to learn how to make a card that makes use of selections (allowing cards to get additional player input when being played) and trigger effects (allowing cards to do something outside of when they’re played), see the next card guide that covers the Follow Through card. [not yet available]
+
+Alternatively, if you want to review all the properties you can modify for cards and what they may be used for, you can check the [[AModCard Class Reference]].
