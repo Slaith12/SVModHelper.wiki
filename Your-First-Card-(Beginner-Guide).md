@@ -10,10 +10,13 @@ This guide will assume you’re using Visual Studio (not Visual Studio Code) wit
 
 To make a new card, you’ll first need to create a new class. The class will essentially serve as the blueprint that the mod helper uses to build your card in-game. To make a new class, right-click the project in the Solution Explorer, then navigate to “Add -> New Item...”. (If you don’t see the Solution Explorer, you can open it by going to the “View” menu at the top and clicking “Solution Explorer”.) Click on it, then create a new class named “RapidFire.cs”.
 
-> <img width="684" height="774" alt="Screenshot showing the Add menu" src="https://github.com/user-attachments/assets/1a9ba573-652c-4df8-85a9-f7766bb7e1bd" />
+> <img alt="Finding the Add menu in Visual Studio" src="https://github.com/user-attachments/assets/1a9ba573-652c-4df8-85a9-f7766bb7e1bd" />
 
 You should see a new file showing your new class, as well as some `using` statements at the top. These `using` statements automatically include namespaces for us to use, which gives us access to helpful functions and classes within this file. In addition to the default namespaces provided, we’ll also want to add `using` statements for `SVModHelper`, `SVModHelper.ModContent`, and `Il2CppStarvaders`. It’s also recommended to add an alias for `Il2CppSystem.Collections.Generic`, as mentioned in the [[Setting up a Project]] guide.
 
+> <details>
+> <summary>If you're getting errors at this point...</summary>
+>
 > If the project isn’t set up properly, you may be getting errors on some of these `using` statements. Below are some problems you may run into:
 >
 > - “I’m getting an error on `using Il2CppStarVaders;`<br>
@@ -21,22 +24,53 @@ You should see a new file showing your new class, as well as some `using` statem
 >
 > - “I’m getting an error on `using SVModHelper;`<br>
 > This means your project isn’t linked to the `SVModHelper.dll` file. Make sure you have it in your mods folder, then follow the instructions in the [[Setting up a Project]] guide to link it to the project.
+</details>
 
-On top of adding the namespaces, we also want to have the class inherit from `AModCard`. so that it can be used by the mod helper to create a new card. We do this by adding `: AModCard` on the class definition line. After all this is done, the file should look something like this:
+On top of adding the namespaces, we also want to have the class inherit from `AModCard`, so that it can be used by the mod helper to create a new card. We do this by adding `: AModCard` on the class definition line.
 
-> <img width="517" height="238" alt="Using statements and AModCard" src="https://github.com/user-attachments/assets/4a03cda1-fa94-4dff-a660-7a2270e83457" />
+<details>
+<summary>How the code should look after adding `using` statements and inheritance</summary>
+
+```csharp
+using System;
+using System.Collections.Generic;
+using SVModHelper;
+using SVModHelper.ModContent;
+using Il2CppStarVaders;
+using Il2CppCollections = Il2CppSystem.Collections.Generic;
+
+namespace DemoMod
+{
+	public class RapidFire : AModCard
+	{
+	}
+}
+```
+</details>
 
 You may notice the program is showing an error after adding `AModCard`. This is because when making a card class, you'll be required to define certain properties for it, as shown when hovering over the error.
 
-> <img width="690" height="216" alt="Hovering over error" src="https://github.com/user-attachments/assets/a40a7542-87bc-44a2-af84-13a11d01fde4" />
+> <img alt="Hovering over error" src="https://github.com/user-attachments/assets/a40a7542-87bc-44a2-af84-13a11d01fde4" />
 >
 > Compiler error showing required properties.
 
 You can automatically add these required properties by using Quick Actions (clicking the light bulb) and selecting “Implement abstract class”.
 
-> <img width="793" height="205" alt="Used quick actions" src="https://github.com/user-attachments/assets/f2d8bc76-1f03-4ffc-b67e-cb52fe309454" />
->
-> Auto-generated properties after using quick actions.
+<details>
+<summary>Auto-generated properties after using quick actions</summary>
+
+```csharp
+public class RapidFire : AModCard
+{
+	public override string DisplayName => throw new NotImplementedException();
+	public override string Description => throw new NotImplementedException();
+	public override Il2CppCollections.HashSet<CardTrait> Traits => throw new NotImplementedException();
+	public override ClassName Class => throw new NotImplementedException();
+	public override Rarity Rarity => throw new NotImplementedException();
+}
+```
+
+</details>
 
 C# automatically provides a default implementation for these properties. However, that default will just throw a runtime error if we leave it like that. So, we need to set all these properties ourselves to appropriate values.
 
@@ -44,7 +78,15 @@ C# automatically provides a default implementation for these properties. However
 
 `DisplayName` and `Description` are the text fields shown to the player when the card is displayed. This is where we’d enter the card’s name and what the card does. You can see below how you’d enter this card’s data.
 
-> <img width="1135" height="69" alt="image" src="https://github.com/user-attachments/assets/a4c42864-5f1a-4211-9783-1b787ad1227e" />
+```csharp
+public override string DisplayName => "Rapid Fire!";
+
+public override string Description => "Fire a <nobr><sprite=\"TextIcons\" name=\"Bullet\"> <b><color=#FFBF00>Bullet</color></b></nobr> upwards.\n" +
+                                     "This card has +5 <b><color=#FFBF00>Repeat</color></b>.";
+```
+
+> <details>
+> <summary>What's going on in the description there?</summary>
 >
 > The weird extra symbols you see in the description are tags for unity’s rich text system. They’re what allow the cards to have highlighted keywords and images in their text. The system works similar to HTML, with the tags you see here being the ones most often used in-game.
 >
@@ -54,16 +96,22 @@ C# automatically provides a default implementation for these properties. However
 > - \<nobr>: Makes it so that all text within the tag will be on the same line if possible. This is used for icon+keyword pairs so that they stay together.
 > - \\" and \\n: These are escape sequences, representing double-quotes and a new line, respectively. These are used since you can't normally put quotation marks or new lines within strings (quotes would simply end the string normally, while new lines would be interpreted as regular spaces), so you must use special symbols to be able to include those in a string.
 >   - Escape sequences are not a part of unity's rich text system, but is instead a standard feature for C# strings. You may learn more about them from [Microsoft's C# documentation](https://learn.microsoft.com/en-us/cpp/c-language/escape-sequences?view=msvc-170).
+</details>
 
 `Traits`, `Class`, and `Rarity` are all basic properties that are required to be defined for every card. `Traits` determines the basic categories listed for the card (i.e. Attack/Move/Tactic/Junk), `Class` determines what mech class gets access to the card, and `Rarity` determines the rarity. `Class` and `Rarity` both use enum values (standard numbers with labels to denote what the number means), while `Traits` uses a collection (specifically a `HashSet`) to allow multiple values to be defined for it. Below shows appropriate values for the card, as well the recommended way to write them.
 
-> <img width="909" height="84" alt="image" src="https://github.com/user-attachments/assets/0a06adbf-80f7-474a-9d41-3d9375344014" />
->
+```csharp
+public override Il2CppCollections.HashSet<CardTrait> Traits => new HashSet<CardTrait>() { CardTrait.Attack }.ToILCPP();
+
+public override ClassName Class => ClassName.Gunner;
+
+public override Rarity Rarity => Rarity.Legendary;
+```
 > Notice that while the Traits property uses the Il2Cpp HashSet type, we use the standard C# HashSet type, then use the .ToILCPP() helper function provided by the mod helper to convert it into the Il2Cpp type. If you see an error here, it’s likely because you have both `using System.Collections.Generic;` and `using Il2CppSystem.Collections.Generic;` in this file, which causes a name conflict with `HashSet`, as the compiler can’t determine which namespace to use for it.
 
 This is the minimum that’s needed to make a new card that shows up in-game. If you build the program (press CTRL+B, or use the Build menu at the top) and run the mod, you’ll be able to see the new card in the compendium, and, with enough searching, even find it in-game in the encounter rewards.
 
-> <img width="314" height="215" alt="Screenshot 2025-07-15 102745" src="https://github.com/user-attachments/assets/633ac1a6-561a-43df-9e5a-898047fea0b1" />
+> <img alt="In-game screenshot of the card" src="https://github.com/user-attachments/assets/633ac1a6-561a-43df-9e5a-898047fea0b1" />
 
 **NOTE**: As of now, using the “Skip Pilots and Unlocks” button in the settings does NOT cause modded cards/artifacts to show as discovered in the compendium. You’ll need to either find the card in-game or edit your save in order to be able to look at the card properly.
 
@@ -78,7 +126,7 @@ Of course, at this point, the card is still missing a lot of stuff. The properti
 
 These are all things we need to define within our card class. The card class has many properties beyond the ones already covered that allow us to change the card’s data, give it certain tags for other cards to detect, and add functionality. You can see a list of properties available to change by typing `override` on a new line, and the IDE’s Intellisense will automatically display all of the properties of the card you can modify. (If you want to learn more about how this works, you can read how [polymorphism](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism) works in C#, as that’s the main concept being used for the card/artifact/etc classes).
 
-> <img width="257" height="221" alt="image" src="https://github.com/user-attachments/assets/8b2cfec8-5d81-4198-ade7-c3b6220b1db5" />
+> <img alt="Intellisense display for AModCard inherited properties" src="https://github.com/user-attachments/assets/8b2cfec8-5d81-4198-ade7-c3b6220b1db5" />
 >
 > List of properties we can override from AModCard. We only need a few of these for this card!
 
@@ -92,37 +140,109 @@ All cards, artifacts, and other effects use the task engine when doing anything 
 
 Let’s start by adding the function to the class, and creating a new task list (using the Il2Cpp list type). We'll be returning this list at the end of the function.
 
-> <img width="716" height="134" alt="image" src="https://github.com/user-attachments/assets/f1608f8c-d202-45be-9ff7-d494fa29f0ff" />
-> 
-> Basic skeleton for the task list function
+<details>
+<summary>Basic skeleton for the task list function</summary>
+
+```csharp
+public override Il2CppCollections.List<ATask> GetPreSelectionTaskList(OnCreateIDValue cardID)
+{
+	Il2CppCollections.List<ATask> taskList = new(); //Create task list
+
+	//add task(s) here
+
+	return taskList;
+}
+```
+</details>
 
 Since the repeats are handled by a separate property, all we need to include in the list is the task to fire a bullet, aptly named `FireBulletTask`. All tasks are classes, so we need to call the constructor to create a new instance. We'll then immediately add this new instance to the list.
 
-> <img width="361" height="93" alt="image" src="https://github.com/user-attachments/assets/12533d0f-ec06-4ca3-9f53-43c2fdbfa1ac" />
+<details>
+<summary>Task list function with `FireBulletTask` added</summary>
+
+```csharp
+public override Il2CppCollections.List<ATask> GetPreSelectionTaskList(OnCreateIDValue cardID)
+{
+	Il2CppCollections.List<ATask> taskList = new(); //Create task list
+
+	taskList.Add(new FireBulletTask()); //add task(s) here
+
+	return taskList;
+}
+```
+</details>
 
 When you type out `FireBulletTask` and add the parentheses, you’ll see a list of parameters you can pass into the class constructor (if it disappeared, you can get it again by typing and deleting a comma inside the parentheses). These let us modify the task if we want to do something different from its default behavior, like fire in a different direction, have a different strike effect, or something else.
 
-> <img width="832" height="66" alt="image" src="https://github.com/user-attachments/assets/a21acf00-2225-41a1-8338-2ed9a8c1dd76" />
+> <img alt="Parameter list for FireBulletTask" src="https://github.com/user-attachments/assets/a21acf00-2225-41a1-8338-2ed9a8c1dd76" />
 > 
 > All parameters available for `FireBulletTask`. This task is quite customizable! Most tasks have fewer parameters than this.
 
-By default, it’s behavior is identical to how the normal Fire! card works (firing a bullet upwards, which strikes the first entity it collides with). This is exactly what we want here, so we can leave it in its default state.
+By default, it’s behavior is identical to how the normal "Fire!" card works (firing a bullet upwards, which strikes the first entity it collides with). This is exactly what we want here, so we can leave it in its default state.
 
 However, due to a quirk with the Il2Cpp conversion process, we still need to pass a value to the `animationSourceCoord` parameter. This is because it uses the `Nullable` type, which, as the name suggests, is a type that you’re supposed to be able to set to null. As such, it’s used in many places of the game’s code for parameters that have a default value. However, if you pass null into any of these `Nullable` parameters (or, more accurately, let the parameter default to null), the program will throw an error at runtime. In this case, we need to pass a value in for that parameter.
 
 We still want it to use the default value, so we can just pass in `new()` (this is a shorthand for the class’s constructor, which we can use to save on typing in this case). This will effectively give the same result as `null`, but it won't throw an error.
 
-<img width="717" height="133" alt="image" src="https://github.com/user-attachments/assets/8dd9c6a2-342b-4548-97f2-63a01665844b" />
-> 
-> Complete task list function
+<details>
+<summary>Complete task list function</summary>
+
+```csharp
+public override Il2CppCollections.List<ATask> GetPreSelectionTaskList(OnCreateIDValue cardID)
+{
+	Il2CppCollections.List<ATask> taskList = new();
+
+	taskList.Add(new FireBulletTask(animationSourceCoord: new())); //add task(s) here
+
+	return taskList;
+}
+```
+</details>
 
 With that done, we now have a functional card that fires a bullet when played, and has +5 repeats. You can try testing it out in-game to make sure it works. However, we still have some other things to take care of before the card is fully finished.
 
-First off is its interaction with cards like Fire Everything and Lock n’ Load. These cards are supposed to interact with cards with “Fire!” in their name, and our card is one of them. However, in order for these cards to detect this, we need to add a trait to the card that marks it as a “Fire!” card. We do this with the `HiddenTraits` property, which contains all the traits of the card that are not shown on the trait display for the card.
+First off is its interaction with cards like Fire Everything and Lock n’ Load. These cards are supposed to interact with cards with “Fire!” in their name, and our card would be one of them. However, in order for these cards to detect this, we need to add a trait to the card that marks it as a “Fire!” card. We do this with the `HiddenTraits` property, which contains all the traits of the card that are not shown on the trait display for the card.
 
 There are also some smaller things to handle, like adding info boxes for **Bullet** and **Repeat** on the more info screen. We should also the fact that this card can only be used if a mech is on the field. (This is relevant if we want any Keepers to get access to this card, notably Garu. It’s also just good practice to mark this for any appropriate cards.) With all the properties we’ve added so far, our class should look something like this right now.
 
-> <img width="1350" height="607" alt="Screenshot 2025-07-15 101730" src="https://github.com/user-attachments/assets/2ed48517-f1ff-471a-be39-91e614ba86fd" />
+<details>
+<summary>The full class so far</summary>
+
+```csharp
+public class RapidFire : AModCard
+{
+	//Required properties
+	public override string DisplayName => "Rapid Fire!";
+
+	public override string Description => "Fire a <nobr><sprite=\"TextIcons\" name=\"Bullet\"> <b><color=#FFBF00>Bullet</color></b></nobr> upwards.\n" +
+	                                    "This card has +5 <b><color=#FFBF00>Repeat</color></b>.";
+
+	public override Il2CppCollections.HashSet<CardTrait> Traits => new HashSet<CardTrait>() { CardTrait.Attack }.ToILCPP();
+
+	public override ClassName Class => ClassName.Gunner;
+
+	public override Rarity Rarity => Rarity.Legendary;
+
+	//Other properties (still important!)
+	public override Il2CppCollections.HashSet<CardTrait> HiddenTraits => new HashSet<CardTrait>() { CardTrait.Fire }.ToILCPP();
+	public override Il2CppCollections.HashSet<MoreInfoWordName> MoreInfoWords => new HashSet<MoreInfoWordName>() { MoreInfoWordName.Bullet, MoreInfoWordName.Repeat }.ToILCPP();
+	public override int ClassBaseCost => 3;
+	public override bool RequiresPlayerEntity => true;
+
+	//Main functionality properties
+	public override int RepeatAmount => 5;
+
+	public override Il2CppCollections.List<ATask> GetPreSelectionTaskList(OnCreateIDValue cardID)
+	{
+		Il2CppCollections.List<ATask> taskList = new();
+
+		taskList.Add(new FireBulletTask(animationSourceCoord: new()));
+
+		return taskList;
+	}
+}
+```
+</details>
 
 # Component Properties
 
@@ -132,9 +252,27 @@ The last thing we have to handle are the components. Components are handled by u
 
 For this card, the following properties are recommended:
 
-> <img width="864" height="309" alt="image" src="https://github.com/user-attachments/assets/e44f93b5-a6a2-4f91-9a87-e7db6cad29ca" />
-> 
-> There are a lot of components that can work with this card, though there are some we still want to restrict.
+```csharp
+//Component properties
+//There are a lot of components that can work with this card, though there are some we still want to restrict.
+public override Il2CppCollections.HashSet<ComponentTrait> AllowedComponentTraits => new HashSet<ComponentTrait>()
+{
+	ComponentTrait.Basic,
+	ComponentTrait.Bullet,
+	ComponentTrait.SelectionLess,
+	ComponentTrait.Attack
+}.ToILCPP();
+
+public override Il2CppCollections.HashSet<ComponentTrait> BlockedComponentTraits => new HashSet<ComponentTrait>()
+{
+	ComponentTrait.Repeated
+}.ToILCPP();
+
+public override Il2CppCollections.HashSet<ComponentName> BlockedComponentNames => new HashSet<ComponentName>()
+{
+	ComponentName.Fiery
+}.ToILCPP();
+```
 
 Here, the `AllowedComponentTraits` property will allow any components from the following pools to be applied to the card:
 - `Basic` components are components that can generally be applied to any card and don’t require any special conditions from the card.
@@ -152,7 +290,7 @@ On top of that, we also want to disallow the “Fire!” component (called `Fier
 
 We can re-build the mod and check our changes. If you look in-game and click the “View Possible Components” button on the card’s more info screen, you should see all the following components available for the card:
 
-> <img width="415" height="240" alt="image" src="https://github.com/user-attachments/assets/5810d2e5-1b58-4142-bcc7-b58c2082780f" />
+> <img alt="All possible components for the card" src="https://github.com/user-attachments/assets/5810d2e5-1b58-4142-bcc7-b58c2082780f" />
 
 # Adding a Card Sprite
 
@@ -160,13 +298,13 @@ Finally, let’s get some proper card art rather than using the game’s default
 
 Copy the image into your project folder and make sure that it has the same name as the class. By default, any modded content will search for a .png with the same name, and if it finds one, it'll use it as its sprite. We also need to make sure the image is included within the build so that the code can find it later. To do this, we go to the file’s properties and set its “Build Action” to “Embedded Resource”.
 
-> <img width="278" height="168" alt="image" src="https://github.com/user-attachments/assets/2119a896-8248-47f6-82b4-71301b438246" />
+> <img alt="File properties window in Visual Studio" src="https://github.com/user-attachments/assets/2119a896-8248-47f6-82b4-71301b438246" />
 > 
 > If you want to learn more about how this works or want more control over how the content finds the image, check the "Adding Custom Images" guide for more information. [not yet available]
 
 Now, if we re-build the mod and open the game, our card should have the new card art!
 
-> <img width="640" height="360" alt="image" src="https://github.com/user-attachments/assets/f575380b-f78d-463e-8720-ce389cf98460" />
+> <img alt="In-game screenshot of the card, now with card art" src="https://github.com/user-attachments/assets/f575380b-f78d-463e-8720-ce389cf98460" />
 
 And with that, we’ve made a fully complete card for our mod! A lot of the principles that went into making this card can be used for many other types of content you may want to add.
 
