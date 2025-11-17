@@ -1,6 +1,6 @@
 # Installing MelonLoader
 
-In order to use the mod helper, [MelonLoader](https://melonwiki.xyz/#/) must be installed first. It is used as the mod loader that allows the mod helper and any other mods to hook into the game's code. Follow the instructions in the website above to download MelonLoader, and make sure to install the correct version (the mod helper currently uses version 0.7.0 of MelonLoader. If you install a different version, you may run into problems when starting up the game.)
+In order to use the mod helper, [MelonLoader](https://melonwiki.xyz/#/) must be installed first. It is used as the mod loader that allows the mod helper and any other mods to hook into the game's code. Follow the instructions in the website above to download MelonLoader, and make sure to install the correct version (the mod helper currently uses nightly version 0.7.2 of MelonLoader. If you install a different version, you may run into problems when starting up the game. The game may crash the first few times you open it after installing MelonLoader, but it should fix itself quickly.)
 
 # Installing the Mod Helper
 
