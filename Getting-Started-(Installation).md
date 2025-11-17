@@ -10,7 +10,7 @@ If you don't see a "Mods" folder but there is a "MelonLoader" folder, run the ga
 
 # That's It!
 
-You should be all set up to start playing modded StarVaders. If you want to add any mods, simply place them in the "Mods" folder, and they'll be automatically loaded the next time you play. If you want to remove any mods, simply delete them or move them out of the "Mods" folder (I'd recommend making a separate "Unused Mods" folder outside of the Mods folder for any mods you wish to temporarily disable.
+You should be all set up to start playing modded StarVaders. If you want to add any mods, simply place them in the "Mods" folder, and they'll be automatically loaded the next time you play. If you want to remove any mods, simply delete them or move them out of the "Mods" folder (I'd recommend making a separate "Unused Mods" folder outside of the Mods folder for any mods you wish to temporarily disable.)
 
 ## Things to Keep in Mind
 
